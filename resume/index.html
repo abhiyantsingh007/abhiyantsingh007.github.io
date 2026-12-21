@@ -77,13 +77,27 @@ footer p{opacity:.8;margin:12px 0 0}
 footer .contact{display:grid;gap:10px;font-size:16px}
 footer .contact b{display:inline-block;width:88px;opacity:.7;font-weight:500}
 .copy{margin-top:10px;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid currentColor;background:transparent;color:inherit;font:600 15px Inter,sans-serif;cursor:pointer}
-@media(max-width:900px){.hero{grid-template-columns:1fr}.band .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.band .big{grid-column:1/-1}.wins,.skills{grid-template-columns:1fr}.split{grid-template-columns:1fr}.job{grid-template-columns:1fr;gap:6px}footer .wrap{grid-template-columns:1fr}nav .links{display:none}}
+.reel{position:relative;border-radius:18px;overflow:hidden;background:#07130d;box-shadow:0 24px 60px rgba(7,19,13,.28);aspect-ratio:16/9}
+.reel video{width:100%;height:100%;display:block;object-fit:cover}
+.reel .lbl{position:absolute;left:12px;bottom:12px;font-size:12px;font-weight:600;color:#e8f5ee;background:rgba(7,19,13,.72);padding:5px 10px;border-radius:999px}
+.reel .snd{position:absolute;right:12px;bottom:12px;min-height:36px;padding:0 12px;border-radius:999px;border:0;background:rgba(7,19,13,.72);color:#e8f5ee;font:600 13px Inter,sans-serif;cursor:pointer}
+.win .clip{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-bottom:16px;background:#07130d}
+.run{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:start}
+.run video{width:100%;border-radius:14px;background:#07130d;display:block}
+.run ul{margin:0;padding-left:18px;color:var(--sub)}.run li{margin-bottom:8px}
+.proj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.pc{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--card);transition:border-color .2s,transform .2s}
+.pc:hover{border-color:var(--green);transform:translateY(-2px)}
+.pc h3{font-size:18px;margin:8px 0}.pc p{margin:0;color:var(--sub);font-size:15px}
+.pc .lang{font-size:13px;font-weight:600;color:var(--green)}
+.pc .go{display:inline-block;margin-top:12px;font-size:14px;font-weight:600}
+@media(max-width:900px){.run{grid-template-columns:1fr}.proj{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.band .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.band .big{grid-column:1/-1}.wins,.skills{grid-template-columns:1fr}.split{grid-template-columns:1fr}.job{grid-template-columns:1fr;gap:6px}footer .wrap{grid-template-columns:1fr}nav .links{display:none}}
 @media(prefers-reduced-motion:reduce){.bars .fill{transition:none}.pkt{display:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <nav><span class="me">Abhiyant Singh</span><span class="links"><a href="#wins">Wins</a><a href="#method">How I test</a><a href="#work">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></span></nav>
+  <nav><span class="me">Abhiyant Singh</span><span class="links"><a href="#wins">Wins</a><a href="#run">See it run</a><a href="#method">How I test</a><a href="#work">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></span></nav>
   <div class="hero">
     <div>
       <h1>I find the bugs your customers would hit, before they ship.</h1>
@@ -91,37 +105,7 @@ footer .contact b{display:inline-block;width:88px;opacity:.7;font-weight:500}
       <p>Lead QA for a multi-tenant electrical maintenance SaaS. I sign off every release, test on staging and production, and built the Java / Selenium framework, with an AI layer on the Claude API, that guards it.</p>
       <div class="btns"><a class="btn primary" href="#contact">Get in touch</a><a class="btn" href="Abhiyant-Singh-QA-Resume.pdf" download>Download résumé (PDF)</a></div>
     </div>
-    <svg class="pipe" viewBox="0 0 560 360" role="img" aria-label="Release pipeline: web, iOS and Android test lanes feed automated checks and a release gate">
-      <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#00a862" stop-opacity=".15"/><stop offset="1" stop-color="#00a862" stop-opacity=".45"/></linearGradient></defs>
-      <rect x="0" y="0" width="560" height="360" rx="18" fill="var(--mist)"/>
-      <g font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="var(--ink)">
-        <!-- lanes -->
-        <rect x="24" y="52" width="120" height="58" rx="10" fill="var(--card)" stroke="var(--line)"/>
-        <rect x="38" y="64" width="44" height="30" rx="3" fill="none" stroke="var(--ink)" stroke-width="2"/><line x1="52" y1="94" x2="68" y2="94" stroke="var(--ink)" stroke-width="2"/><text x="92" y="85">Web</text>
-        <rect x="24" y="150" width="120" height="58" rx="10" fill="var(--card)" stroke="var(--line)"/>
-        <rect x="42" y="159" width="22" height="40" rx="5" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="78" y="184">iOS</text>
-        <rect x="24" y="248" width="120" height="58" rx="10" fill="var(--card)" stroke="var(--line)"/>
-        <rect x="42" y="257" width="22" height="40" rx="5" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="53" cy="292" r="2" fill="var(--ink)"/><text x="72" y="282">Android</text>
-        <!-- paths -->
-        <path d="M144 81 C190 81 190 180 232 180 M144 179 L232 180 M144 277 C190 277 190 180 232 180" fill="none" stroke="var(--green)" stroke-width="3" stroke-dasharray="6 6"/>
-        <!-- checks -->
-        <rect x="232" y="114" width="176" height="132" rx="14" fill="url(#g)" stroke="#00a862" stroke-width="2"/>
-        <text x="320" y="146" text-anchor="middle">Checks</text>
-        <g font-family="Inter, sans-serif" font-weight="500" font-size="12">
-          <text x="246" y="168">✓ 1,876 tests</text><text x="246" y="188">✓ JS errors, API 5xx</text><text x="246" y="208">✓ roles, tenants, flags</text><text x="246" y="228">✓ old app builds</text>
-        </g>
-        <path d="M408 180 L438 180" stroke="var(--green)" stroke-width="3"/>
-        <!-- gate -->
-        <rect x="438" y="128" width="98" height="104" rx="14" fill="var(--ink)"/>
-        <text x="487" y="166" text-anchor="middle" fill="var(--bg)">Release</text>
-        <circle cx="487" cy="198" r="17" fill="#00a862"/><path d="M478 198 l6 6 l12 -13" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- bug caught -->
-        <g transform="translate(300 40)"><ellipse cx="0" cy="12" rx="10" ry="13" fill="#e11d48"/><circle cx="0" cy="-4" r="6" fill="#e11d48"/><path d="M-10 6 l-8 -5 M10 6 l8 -5 M-10 14 h-9 M10 14 h9 M-9 22 l-7 6 M9 22 l7 6" stroke="#e11d48" stroke-width="2"/></g>
-        <text x="322" y="56" font-family="Inter, sans-serif" font-weight="600" font-size="12" fill="var(--sub)">caught before release</text>
-        <path d="M300 70 L300 116" stroke="#e11d48" stroke-width="2" stroke-dasharray="3 4"/>
-        <circle class="pkt" r="5" fill="#00a862"><animateMotion dur="3.2s" repeatCount="indefinite" path="M144 179 L232 180"/></circle>
-      </g>
-    </svg>
+    <div class="reel"><video id="reel" src="showreel.mp4" poster="showreel-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="47-second animated overview: numbers, release pipeline, three wins and the automation"></video><span class="lbl">47 s overview · animated</span></div>
   </div>
 </div>
 
@@ -139,11 +123,33 @@ footer .contact b{display:inline-block;width:88px;opacity:.7;font-weight:500}
 <div class="wrap">
   <section id="wins">
     <h2>Selected wins</h2>
-    <p class="lead">Three recent finds, each proven with video, API evidence and a passing control before it was filed.</p>
+    <p class="lead">Three recent finds, each proven with video, API evidence and a passing control before it was filed. The client's product is confidential, so the clips are illustrations.</p>
     <div class="wins">
-      <div class="win"><span class="tag">Security</span><h3>Stopped cross-company data exposure</h3><p>Found and proved data-isolation and access-control gaps where one company could see another customer's data. Each was reproduced on fresh data, filed with video and API evidence, and its real impact measured before customers ever saw it. 40+ such findings so far.</p></div>
-      <div class="win"><span class="tag">Mobile release safety</span><h3>Caught a regression in apps already shipped</h3><p>A backend rule change passed on web but silently changed readiness scores in the iOS and Android builds already in the field. Found it by testing older app builds against the new backend, before production.</p></div>
-      <div class="win"><span class="tag">Scale</span><h3>Found the real limits of report generation</h3><p>Ran large report jobs on production-scale work orders and pinned down out-of-memory and time-limit failures at 5,000+ assets, with exact thresholds the developers could act on.</p></div>
+      <div class="win"><video class="clip lazyv" data-src="win1.mp4" poster="win1-poster.jpg" muted loop playsinline preload="none" aria-label="Animated illustration of a cross-company data exposure being caught"></video><span class="tag" data-k="0">Security</span><h3>Stopped cross-company data exposure</h3><p>Found and proved data-isolation and access-control gaps where one company could see another customer's data. Each was reproduced on fresh data, filed with video and API evidence, and its real impact measured before customers ever saw it. 40+ such findings so far.</p></div>
+      <div class="win"><video class="clip lazyv" data-src="win2.mp4" poster="win2-poster.jpg" muted loop playsinline preload="none" aria-label="Animated illustration: shipped app shows a wrong readiness score"></video><span class="tag" data-k="1">Mobile release safety</span><h3>Caught a regression in apps already shipped</h3><p>A backend rule change passed on web but silently changed readiness scores in the iOS and Android builds already in the field. Found it by testing older app builds against the new backend, before production.</p></div>
+      <div class="win"><video class="clip lazyv" data-src="win3.mp4" poster="win3-poster.jpg" muted loop playsinline preload="none" aria-label="Animated illustration: report generation tested at growing sizes"></video><span class="tag" data-k="2">Scale</span><h3>Found the real limits of report generation</h3><p>Ran large report jobs on production-scale work orders and pinned down out-of-memory and time-limit failures at 5,000+ assets, with exact thresholds the developers could act on.</p></div>
+    </div>
+  </section>
+
+  <section id="run">
+    <h2>See it run</h2>
+    <p class="lead">A real recording of one of my public test suites, trimmed to the moments that matter.</p>
+    <div class="run">
+      <video src="realrun.mp4" poster="realrun-poster.jpg" controls muted playsinline preload="metadata" aria-label="Recording of a Playwright test run: app under test, HTML report, terminal summary"></video>
+      <div>
+        <h3 style="font-size:20px;margin-bottom:10px">Playwright + TypeScript, three devices</h3>
+        <ul>
+          <li>The same API and UI checks run on Desktop Chrome, Pixel 5 and iPhone 12.</li>
+          <li>Cross-device layout checks: mobile layout, navigation bar, footer links.</li>
+          <li>24 tests in one run: 15 passed, 9 skipped by their own guards when a page element is missing.</li>
+          <li>Target: a public practice app built for testers.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="proj">
+      <a class="pc" href="https://github.com/abhiyantsingh007/buggy-playwright-suite"><span class="lang">TypeScript · Playwright</span><h3>buggy-playwright-suite</h3><p>API and UI tests with device emulation for a public practice web app, HTML report and a recorded run.</p><span class="go">View on GitHub →</span></a>
+      <a class="pc" href="https://github.com/abhiyantsingh007/DreamPortal-Automation"><span class="lang">Java · Selenium · TestNG</span><h3>DreamPortal-Automation</h3><p>UI functional tests for a demo portal with Page Objects, TestNG suites and Allure reporting.</p><span class="go">View on GitHub →</span></a>
+      <a class="pc" href="https://github.com/abhiyantsingh007/chatbot_automation"><span class="lang">Python</span><h3>chatbot_automation</h3><p>Multi-layer test framework for a WhatsApp chatbot: onboarding, OCR input, human-in-the-loop steps, quotes, PDFs and payments, against a mock server.</p><span class="go">View on GitHub →</span></a>
     </div>
   </section>
 
@@ -209,6 +215,10 @@ const show=()=>fills.forEach(f=>f.style.width=f.dataset.w+"%");
 if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){show();io.disconnect()}});io.observe(document.getElementById("bars"))}else show();
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(!reduce){for(const el of document.querySelectorAll(".band .fig")){const n=+el.dataset.n,t0=performance.now(),dur=1200;const tick=t=>{const p=Math.min(1,(t-t0)/dur);el.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString("en-US");if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}}
+
+const lazy=[...document.querySelectorAll('video.lazyv')];
+if("IntersectionObserver" in window){const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;if(!reduce)v.play().catch(()=>{})}else v.pause()}),{threshold:.35});lazy.forEach(v=>vo.observe(v))}else lazy.forEach(v=>{v.src=v.dataset.src});
+const reel=document.getElementById("reel");if(reduce&&reel){reel.removeAttribute("autoplay");reel.pause();reel.setAttribute("controls","")}
 const btn=document.getElementById("copy");
 btn.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(document.getElementById("mail").textContent);btn.textContent="Copied"}catch(e){btn.textContent="Select the email to copy"}setTimeout(()=>btn.textContent="Copy email",2000)});
 }

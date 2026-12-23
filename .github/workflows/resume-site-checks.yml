@@ -1,0 +1,52 @@
+name: Resume site checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'resume/**'
+      - 'resume-checks/**'
+      - '.github/workflows/resume-site-checks.yml'
+  schedule:
+    - cron: '17 5 * * 1' # Mondays, 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: resume-site-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: resume-checks
+    env:
+      # A push tests the files in the commit. Weekly and manual runs test the published page.
+      BASE_URL: ${{ github.event_name != 'push' && 'https://abhiyantsingh007.github.io' || '' }}
+      CHECK_OUTSIDE_LINKS: '1'
+      # The Google Chrome that comes with ubuntu-latest: the browser visitors use, and it plays H.264 video.
+      PW_CHANNEL: chrome
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: resume-checks/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: google-chrome --version
+      - run: npm test
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-report
+          path: resume-checks/playwright-report/
+          retention-days: 7

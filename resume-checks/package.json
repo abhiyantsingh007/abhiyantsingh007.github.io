@@ -1,0 +1,20 @@
+{
+  "name": "resume-checks",
+  "private": true,
+  "description": "Playwright checks for the resume site",
+  "scripts": {
+    "test": "playwright test",
+    "test:live": "BASE_URL=https://abhiyantsingh007.github.io playwright test",
+    "sample": "playwright test --config samples/playwright.config.ts",
+    "typecheck": "tsc --noEmit",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "fflate": "^0.8.4",
+    "typescript": "^7.1.2",
+    "unpdf": "^3.1.0"
+  }
+}
